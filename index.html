@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <title>Brand Hub – Official F1 Merchandise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Override font where loaded */
+    body { font-family: 'Rajdhani', Arial, sans-serif; }
+    .auth-logo h1, .nav-logo, .loader-logo,
+    .hero-title, .section-header h2,
+    .team-name, .product-name,
+    .modal-title, .success-title,
+    .step, .cart-header h3 { font-family: 'Orbitron', Arial, sans-serif; }
+  </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">BRAND<span>HUB</span></div>
+  <p class="loader-sub">OFFICIAL F1 MERCHANDISE</p>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 YOUR CART</h3>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🏎️</div>
+      <p>Your cart is empty. Start shopping F1 merch!</p>
+    </div>
+  </div>
+  <div class="cart-summary" id="cartSummary" style="display:none">
+    <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+    <div class="summary-row"><span>Shipping</span><span id="cartShipping">Calculated at checkout</span></div>
+    <div class="summary-row total"><span>TOTAL</span><span id="cartTotal">₹0</span></div>
+    <button class="btn-checkout" onclick="openCheckout()">PROCEED TO CHECKOUT →</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <div class="modal-title">
+      🏁 CHECKOUT
+      <button class="close-btn" style="margin-left:auto" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="step-indicator">
+      <div class="step active" id="step1ind">📦 ADDRESS</div>
+      <div class="step" id="step2ind">💳 PAYMENT</div>
+      <div class="step" id="step3ind">✅ CONFIRM</div>
+    </div>
+
+    <!-- STEP 1: ADDRESS -->
+    <div class="checkout-step active" id="checkStep1">
+      <p class="step-title">SHIPPING ADDRESS</p>
+      <div class="row2">
+        <div class="form-group">
+          <label>First Name *</label>
+          <input type="text" id="fname" placeholder="John" />
+          <div class="err-msg" id="fnameErr">Please enter your first name</div>
+        </div>
+        <div class="form-group">
+          <label>Last Name *</label>
+          <input type="text" id="lname" placeholder="Doe" />
+          <div class="err-msg" id="lnameErr">Please enter your last name</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" id="cemail" placeholder="john@example.com" />
+        <div class="err-msg" id="cemailErr">Please enter a valid email</div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number *</label>
+        <input type="tel" id="phone" placeholder="+91 98765 43210" />
+        <div class="err-msg" id="phoneErr">Please enter a valid phone number</div>
+      </div>
+      <div class="form-group">
+        <label>Street Address *</label>
+        <input type="text" id="street" placeholder="123 Main Street, Apt 4B" />
+        <div class="err-msg" id="streetErr">Please enter your street address</div>
+      </div>
+      <div class="row3">
+        <div class="form-group">
+          <label>City *</label>
+          <input type="text" id="city" placeholder="Mumbai" />
+          <div class="err-msg" id="cityErr">Required</div>
+        </div>
+        <div class="form-group">
+          <label>State</label>
+          <input type="text" id="state" placeholder="Maharashtra" />
+        </div>
+        <div class="form-group">
+          <label>ZIP / Pincode *</label>
+          <input type="text" id="zip" placeholder="400001" />
+          <div class="err-msg" id="zipErr">Required</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Country *</label>
+        <select id="country" onchange="updateShipping()">
+          <option value="">-- Select Country --</option>
+          <option value="IN">India</option>
+          <option value="US">United States</option>
+          <option value="GB">United Kingdom</option>
+          <option value="DE">Germany</option>
+          <option value="FR">France</option>
+          <option value="IT">Italy</option>
+          <option value="ES">Spain</option>
+          <option value="JP">Japan</option>
+          <option value="AU">Australia</option>
+          <option value="CA">Canada</option>
+          <option value="BR">Brazil</option>
+          <option value="AE">UAE</option>
+          <option value="SG">Singapore</option>
+          <option value="NL">Netherlands</option>
+          <option value="AT">Austria</option>
+          <option value="BE">Belgium</option>
+          <option value="CH">Switzerland</option>
+          <option value="NZ">New Zealand</option>
+          <option value="ZA">South Africa</option>
+          <option value="MX">Mexico</option>
+          <option value="OTHER">Other Country</option>
+        </select>
+        <div class="err-msg" id="countryErr">Please select your country</div>
+      </div>
+      <div class="courier-info" id="courierInfo" style="display:none">
+        <span class="courier-icon">🚚</span>
+        <div>
+          <p>Estimated delivery: <strong id="deliveryTime">7–14 business days</strong></p>
+          <p>Courier charges: <strong id="courierCharge">₹0</strong></p>
+        </div>
+      </div>
+      <button class="btn-primary" style="margin-top:20px" onclick="goToPayment()">CONTINUE TO PAYMENT →</button>
+    </div>
+
+    <!-- STEP 2: PAYMENT -->
+    <div class="checkout-step" id="checkStep2">
+      <p class="step-title">PAYMENT METHOD</p>
+      <div class="payment-methods">
+        <div class="pay-method selected" onclick="selectPay('card')" id="pay-card">
+          <div class="pay-icon">💳</div>
+          <div class="pay-name">Credit / Debit Card</div>
+        </div>
+        <div class="pay-method" onclick="selectPay('upi')" id="pay-upi">
+          <div class="pay-icon">📱</div>
+          <div class="pay-name">UPI</div>
+        </div>
+        <div class="pay-method" onclick="selectPay('wallet')" id="pay-wallet">
+          <div class="pay-icon">👜</div>
+          <div class="pay-name">Wallet</div>
+        </div>
+        <div class="pay-method" onclick="selectPay('cod')" id="pay-cod">
+          <div class="pay-icon">💵</div>
+          <div class="pay-name">Cash on Delivery</div>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="pay-fields" id="fields-card">
+        <div class="card-visual">
+          <div class="card-chip">💳</div>
+          <div class="card-num-display" id="cardDisplay">•••• •••• •••• ••••</div>
+          <div class="card-meta">
+            <div><label>CARD HOLDER</label><span id="cardNameDisplay">YOUR NAME</span></div>
+            <div><label>EXPIRES</label><span id="cardExpDisplay">MM/YY</span></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Card Number *</label>
+          <input type="text" id="cardNum" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)" />
+          <div class="err-msg" id="cardNumErr">Enter a valid 16-digit card number</div>
+        </div>
+        <div class="form-group">
+          <label>Cardholder Name *</label>
+          <input type="text" id="cardName" placeholder="JOHN DOE" oninput="document.getElementById('cardNameDisplay').textContent=this.value.toUpperCase()||'YOUR NAME'" />
+          <div class="err-msg" id="cardNameErr">Enter cardholder name</div>
+        </div>
+        <div class="row2">
+          <div class="form-group">
+            <label>Expiry Date *</label>
+            <input type="text" id="cardExp" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)" />
+            <div class="err-msg" id="cardExpErr">Enter valid expiry</div>
+          </div>
+          <div class="form-group">
+            <label>CVV *</label>
+            <input type="password" id="cardCvv" placeholder="•••" maxlength="4" />
+            <div class="err-msg" id="cardCvvErr">Enter valid CVV</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPI -->
+      <div class="pay-fields" id="fields-upi" style="display:none">
+        <div class="form-group">
+          <label>UPI ID *</label>
+          <input type="text" id="upiId" placeholder="yourname@paytm" />
+          <div class="err-msg" id="upiErr">Enter a valid UPI ID</div>
+        </div>
+        <div class="upi-note">✅ Supported: Paytm, GPay, PhonePe, BHIM, Amazon Pay</div>
+      </div>
+
+      <!-- Wallet -->
+      <div class="pay-fields" id="fields-wallet" style="display:none">
+        <div class="form-group">
+          <label>Select Wallet</label>
+          <select id="walletSelect">
+            <option value="paytm">Paytm Wallet</option>
+            <option value="amazon">Amazon Pay</option>
+            <option value="phonepe">PhonePe</option>
+            <option value="mobikwik">MobiKwik</option>
+            <option value="freecharge">Freecharge</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Registered Mobile Number *</label>
+          <input type="tel" id="walletPhone" placeholder="+91 98765 43210" />
+          <div class="err-msg" id="walletErr">Enter your registered mobile number</div>
+        </div>
+      </div>
+
+      <!-- COD -->
+      <div class="pay-fields" id="fields-cod" style="display:none">
+        <div class="cod-box">
+          <div class="cod-icon">💵</div>
+          <p>Pay with cash when your order arrives at your doorstep.</p>
+          <p class="cod-note">Note: COD available for India only. ₹50 handling charge applies.</p>
+        </div>
+      </div>
+
+      <div class="step2-actions">
+        <button class="btn-back" onclick="goBackToAddress()">← BACK</button>
+        <button class="btn-primary" onclick="placeOrder()">PLACE ORDER 🏁</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: SUCCESS -->
+    <div class="checkout-step" id="checkStep3">
+      <div class="success-screen">
+        <div class="success-icon">✓</div>
+        <h3 class="success-title">ORDER PLACED!</h3>
+        <p class="success-sub">Thank you for shopping at Brand Hub. Your F1 merchandise is on its way!</p>
+        <div class="order-id" id="orderIdDisplay">BH-000000</div>
+        <div class="order-details-box" id="orderDetailsBox"></div>
+        <button class="btn-primary" style="margin-top:20px" onclick="finishOrder()">CONTINUE SHOPPING 🏎️</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AUTH PAGE ===== -->
+<div id="auth-page">
+  <div class="auth-container">
+    <div class="auth-logo">
+      <h1>BRAND<span>HUB</span></h1>
+      <p>OFFICIAL F1 MERCHANDISE STORE</p>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchTab('login')">LOGIN</button>
+      <button class="auth-tab" onclick="switchTab('signup')">SIGN UP</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="auth-form active" id="loginForm">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="your@email.com" />
+        <div class="err-msg" id="loginEmailErr">Please enter a valid email address</div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="Min. 6 characters" />
+        <div class="err-msg" id="loginPassErr">Password must be at least 6 characters</div>
+      </div>
+      <button class="btn-primary" onclick="handleLogin()">LOGIN →</button>
+      <p class="auth-switch">Don't have an account? <a href="#" onclick="switchTab('signup')">Sign up here</a></p>
+    </div>
+
+    <!-- SIGNUP -->
+    <div class="auth-form" id="signupForm">
+      <div class="row2">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="signupFname" placeholder="John" />
+          <div class="err-msg" id="signupFnameErr">Required</div>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="signupLname" placeholder="Doe" />
+          <div class="err-msg" id="signupLnameErr">Required</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="signupEmail" placeholder="your@email.com" />
+        <div class="err-msg" id="signupEmailErr">Please enter a valid email address</div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="signupPass" placeholder="Min. 6 characters" />
+        <div class="err-msg" id="signupPassErr">Password must be at least 6 characters</div>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="signupPass2" placeholder="Re-enter password" />
+        <div class="err-msg" id="signupPass2Err">Passwords do not match</div>
+      </div>
+      <div class="form-group">
+        <label>Favourite F1 Team</label>
+        <select id="signupTeam">
+          <option value="">-- Select your team --</option>
+          <option>Red Bull Racing</option>
+          <option>Mercedes-AMG Petronas</option>
+          <option>Scuderia Ferrari</option>
+          <option>McLaren F1 Team</option>
+          <option>Aston Martin Aramco</option>
+          <option>BWT Alpine F1 Team</option>
+          <option>Williams Racing</option>
+          <option>Visa Cash App RB</option>
+          <option>Kick Sauber</option>
+          <option>Haas F1 Team</option>
+        </select>
+      </div>
+      <button class="btn-primary" onclick="handleSignup()">CREATE ACCOUNT →</button>
+      <p class="auth-switch">Already have an account? <a href="#" onclick="switchTab('login')">Login here</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="main-app" style="display:none">
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-logo">BRAND<span>HUB</span></div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showHomePage()">Home</a></li>
+      <li><a href="#" onclick="showHomePage(); setTimeout(scrollToTeams,150)">Teams</a></li>
+      <li><a href="#about-section">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-cart-btn" onclick="openCart()">
+        🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+      </button>
+      <button class="nav-user" id="navUser">USER</button>
+      <button class="hamburger" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#" onclick="showHomePage();closeMobileNav()">🏠 Home</a>
+    <a href="#" onclick="showHomePage();setTimeout(scrollToTeams,150);closeMobileNav()">🏎️ Teams</a>
+    <a href="#" onclick="openCart();closeMobileNav()">🛒 Cart</a>
+    <a href="#" onclick="handleLogout()">🚪 Logout</a>
+  </div>
+
+  <!-- HOME PAGE -->
+  <div id="home-page">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">● LIVE NOW – 2025 SEASON COLLECTION</div>
+        <h1 class="hero-title">RACE IN<br><span class="hero-accent">STYLE.</span></h1>
+        <p class="hero-desc">Authentic Formula 1 merchandise from all 10 teams. T-shirts, jackets, caps, shoes &amp; more – delivered worldwide.</p>
+        <div class="hero-btns">
+          <button class="btn-hero primary" onclick="scrollToTeams()">SHOP BY TEAM 🏎️</button>
+          <button class="btn-hero outline" onclick="scrollToTeams()">VIEW ALL MERCH</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">10</div><div class="stat-label">F1 TEAMS</div></div>
+        <div class="stat"><div class="stat-num">160+</div><div class="stat-label">PRODUCTS</div></div>
+        <div class="stat"><div class="stat-num">150+</div><div class="stat-label">COUNTRIES</div></div>
+      </div>
+    </section>
+
+    <!-- ABOUT / FEATURES -->
+    <section class="section" id="about-section">
+      <div class="section-header reveal">
+        <div class="section-tag">WHY BRAND HUB</div>
+        <h2>THE ULTIMATE F1 FAN EXPERIENCE</h2>
+        <p>Everything you need, straight from the pit lane to your door</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal stagger-1">
+          <span class="feature-icon">🏎️</span>
+          <h4>OFFICIAL MERCH</h4>
+          <p>100% authentic merchandise from all 10 Formula 1 constructor teams.</p>
+        </div>
+        <div class="feature-card reveal stagger-2">
+          <span class="feature-icon">🌍</span>
+          <h4>WORLDWIDE SHIPPING</h4>
+          <p>We ship to over 150 countries. Wherever you are, your merch follows.</p>
+        </div>
+        <div class="feature-card reveal stagger-3">
+          <span class="feature-icon">🔒</span>
+          <h4>SECURE PAYMENTS</h4>
+          <p>Pay with Card, UPI, Wallet or Cash on Delivery – fully encrypted.</p>
+        </div>
+        <div class="feature-card reveal stagger-4">
+          <span class="feature-icon">♻️</span>
+          <h4>EASY RETURNS</h4>
+          <p>Not happy? Free returns within 30 days, no questions asked.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAMS SECTION -->
+    <section class="section" id="teams-section">
+      <div class="section-header reveal">
+        <div class="section-tag">CHOOSE YOUR TEAM</div>
+        <h2>ALL 10 CONSTRUCTOR TEAMS</h2>
+        <p>Click on your favourite team to explore their exclusive merchandise collection</p>
+      </div>
+      <div class="teams-grid" id="teamsGrid"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">BRAND<span>HUB</span></div>
+          <p>The official F1 fan merchandise destination. Authentic gear from all 10 teams, delivered worldwide.</p>
+        </div>
+        <div class="footer-col">
+          <h5>QUICK LINKS</h5>
+          <a href="#">Home</a>
+          <a href="#">All Teams</a>
+          <a href="#">New Arrivals</a>
+          <a href="#">Sale</a>
+        </div>
+        <div class="footer-col">
+          <h5>SUPPORT</h5>
+          <a href="#">Track Order</a>
+          <a href="#">Returns</a>
+          <a href="#">Size Guide</a>
+          <a href="#">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h5>LEGAL</h5>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Shipping Policy</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Brand Hub. All rights reserved. F1 trademarks are property of Formula One World Championship Limited.</p>
+        <p>Built with ❤️ for F1 fans worldwide 🏎️</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PRODUCTS PAGE -->
+  <div id="products-page" style="display:none">
+    <div class="products-header">
+      <button class="back-btn" onclick="showHomePage()">← BACK TO TEAMS</button>
+      <div class="team-header-info" id="teamHeaderInfo"></div>
+    </div>
+    <div class="filter-bar" id="filterBar"></div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
